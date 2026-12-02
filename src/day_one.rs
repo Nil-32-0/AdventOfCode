@@ -1,7 +1,7 @@
 pub mod dayone {
     use std::collections::HashMap;
 
-use crate::read_file::read_file;
+    use crate::read_file::read_file;
 
     pub fn day_one(part_two: &String) {
         let mut counts: HashMap<&str, i32> = HashMap::new();
