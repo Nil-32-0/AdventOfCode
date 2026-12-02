@@ -1,4 +1,6 @@
 pub mod dayone {
+    use crate::read_file::read_file;
+
     pub fn day_one(part_two: &String) {
         if *part_two != "Y" {
             day_one_part_one();
@@ -8,10 +10,8 @@ pub mod dayone {
     }
 
     fn day_one_part_one() {
-        println!("D1P1");
     }
 
     fn day_one_part_two() {
-        println!("D1P2");
     }
 }
