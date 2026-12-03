@@ -1,9 +1,9 @@
 mod read_file;
 mod day_one;
 mod day_two;
+mod day_three;
 
 use std::env;
-pub use crate::day_one::dayone;
 
 fn main() {
     let args: Vec<String> = env::args().collect();
@@ -11,8 +11,9 @@ fn main() {
     let part_two = &args[2];
 
     match (*day).as_str() {
-        "1" => dayone::day_one(part_two),
+        "1" => day_one::dayone::day_one(part_two),
         "2" => day_two::daytwo::day_two(part_two),
+        "3" => day_three::daythree::day_three(part_two),
         _ => println!("Invalid day {day}")
     };
 }

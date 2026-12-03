@@ -1,7 +1,7 @@
 pub mod daytwo {
     use std::collections::HashMap;
 
-use crate::read_file::read_file;
+    use crate::read_file::read_file;
 
     pub fn day_two(part_two: &String) {
         if part_two != "Y" {
