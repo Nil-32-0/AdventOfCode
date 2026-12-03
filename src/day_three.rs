@@ -1,4 +1,5 @@
 pub mod daythree {
+    use std::ops::RangeFrom;
     use crate::read_file::read_file;
 
     pub fn day_three(part_two: &String) {
@@ -10,10 +11,44 @@ pub mod daythree {
     }
 
     fn day_three_part_one() {
-        
+        let input = read_file("dataSrc/dayThree.txt");
+
+        let grid: Vec<Vec<char>> = input.split("\n").map(|x| x.chars().collect()).collect();
+
+        let mut count: i32 = 0;
+        for (yindex, val) in grid.iter().enumerate() {
+            for pair in scan_row(val) {
+                let dist: usize = pair.1 - pair.0;
+                if yindex + dist < grid.len() && square_exists(&grid, pair.0, yindex, dist){
+                    count += 1;
+                }
+            }
+        }
+        println!("Count: {count}");
     }
 
     fn day_three_part_two() {
 
+    }
+
+    fn scan_row(row: &Vec<char>) -> Vec<(usize, usize)> {
+        let mut pairs: Vec<(usize, usize)> = Vec::new();
+        for (index, val) in row.iter().enumerate() {
+            if *val == '#' && index < row.len() - 1 {
+                for (index_two, val_two) in row[RangeFrom{start: index+1}].iter().enumerate() {
+                    if *val_two == '#' {
+                        pairs.push((index, index + index_two + 1));
+                    }
+                }
+            }
+        }
+        return pairs;
+    }
+
+    fn square_exists(grid: &Vec<Vec<char>>, x_pos: usize, y_pos: usize, edge_len: usize) -> bool {
+        return grid[y_pos][x_pos] == '#' &&
+            grid[y_pos][x_pos + edge_len] == '#' &&
+            grid[y_pos + edge_len][x_pos] == '#' &&
+            grid[y_pos + edge_len][x_pos + edge_len] == '#';
     }
 }
