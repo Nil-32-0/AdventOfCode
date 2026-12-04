@@ -1,7 +1,6 @@
 pub mod daythree {
     use std::ops::RangeFrom;
     use crate::read_file::read_file;
-    use ndarray::{Array, arr2};
 
     pub fn day_three(part_two: &String) {
         if part_two != "Y" {
@@ -79,13 +78,10 @@ pub mod daythree {
 
     fn rot_square_exists(grid: &Vec<Vec<char>>, point_a: (isize, isize), point_b: (isize, isize)) -> bool {
         // Calculate dist from point a to b, then rotate 90 degrees clockwise
-        let dist = Array::from(vec![point_b.0 - point_a.0, point_b.1 - point_a.1]);
-        let rot_arr = arr2(&[[0, -1 as isize], [1, 0]]);
-        
-        let rot_dist = rot_arr.dot(&dist);
+        let dist = (-1 * (point_b.1 - point_a.1), point_b.0 - point_a.0);
 
-        let point_c = (point_a.0 + rot_dist[0], point_a.1 + rot_dist[1]);
-        let point_d = (point_b.0 + rot_dist[0], point_b.1 + rot_dist[1]);
+        let point_c = (point_a.0 + dist.0, point_a.1 + dist.1);
+        let point_d = (point_b.0 + dist.0, point_b.1 + dist.1);
         if point_c.0 < 0 || point_c.1 < 0 || point_d.0 < 0 || point_d.1 < 0 {
             return false;
         }
