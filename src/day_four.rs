@@ -54,6 +54,32 @@ pub mod dayfour {
     }
 
     fn day_four_part_two() {
-
+        let line: String = read_file("dataSrc/dayFour.txt").replace("\n", "");
+        
+        let mut repeats: bool = true;
+        let sequences: Vec<char> = line.chars().collect();
+        for i in 1..sequences.len() {
+            repeats = true;
+            let chunks: Vec<&[char]> = sequences.chunks(i).collect();
+            for (index, first_chunk) in chunks.iter().enumerate() {
+                for remaining_chunk in chunks[(index+1)..].iter() {
+                    if !seq_match(*first_chunk, *remaining_chunk) {
+                        repeats = false;
+                        break;
+                    }
+                }
+                if !repeats {
+                    break;
+                }
+            }
+            if repeats {
+                println!("Instructions: {i}");
+                return;
+            }
+        }
+        if !repeats {
+            let val: usize = line.len();
+            println!("Instructions: {val}");
+        }
     }
 }
