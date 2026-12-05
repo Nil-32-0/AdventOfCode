@@ -13,6 +13,7 @@ pub mod dayfive {
 
     fn day_five_part_one() {
         let input: String = read_file("dataSrc/dayFive.txt");
+        // A button can be pressed up to three times
         let buttons: Vec<&str> = input.split(" ").flat_map(|x| vec![x, x, x]).collect();
         
         let mut answer: HashSet<i32> = HashSet::new();
@@ -20,7 +21,7 @@ pub mod dayfive {
             for permutation in combination.permutation() {
                 let mut i = 0;
                 for button in permutation.iter() {
-                    parse_button(button, &mut i);
+                    parse_button(button, &mut i, false);
                 }
                 answer.insert(i);
             }
@@ -29,10 +30,31 @@ pub mod dayfive {
     }
 
     fn day_five_part_two() {
-
+        let input: String = read_file("dataSrc/dayFive.txt");
+        let buttons: Vec<&str> = input.split(" ").collect();
+        
+        let mut answer: HashSet<i32> = HashSet::new();
+        let mut final_answer: HashSet<i32> = HashSet::new();
+        answer.insert(0);
+        while answer.len() > 0 {
+            let mut new_values: HashSet<i32> = HashSet::new();
+            for i in answer {
+                for button in buttons.iter() {
+                    let mut x = i;
+                    parse_button(button, &mut x, true);
+                    if !final_answer.contains(&x) {
+                        new_values.insert(x);
+                    }
+                }
+                final_answer.insert(i);
+            }
+            answer = new_values;
+        }
+        println!("{:?}", final_answer.iter().sum::<i32>());
     }
 
-    fn parse_button(button: &str, num: &mut i32) {
+    fn parse_button(button: &str, num: &mut i32, bounded: bool) -> bool {
+        let last_num: i32 = *num;
         if button == "[bksp]" {
             bksp(num);
         } else if button == "[oct]" {
@@ -48,6 +70,13 @@ pub mod dayfive {
         } else {
             append(num, button[1..button.len()-1].parse::<i32>().unwrap());
         }
+        if bounded && num.to_string().len() > 4 {
+            *num = last_num;
+        }
+        if *num == last_num {
+            return true;
+        }
+        return false;
     }
 
     fn append(num: &mut i32, val: i32) {
