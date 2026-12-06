@@ -4,6 +4,7 @@ mod day_two;
 mod day_three;
 mod day_four;
 mod day_five;
+mod day_six;
 
 use std::env;
 
@@ -18,6 +19,7 @@ fn main() {
         "3" => day_three::daythree::day_three(part_two),
         "4" => day_four::dayfour::day_four(part_two),
         "5" => day_five::dayfive::day_five(part_two),
+        "6" => day_six::daysix::day_six(part_two),
         _ => println!("Invalid day {day}")
     };
 }
